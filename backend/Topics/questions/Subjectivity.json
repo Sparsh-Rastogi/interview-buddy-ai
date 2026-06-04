@@ -1,0 +1,42 @@
+{
+  "topic": "Subjectivity",
+  "display_name": "Subjective & Behavioral",
+  "subtopics": [
+    {
+      "id": "motivation",
+      "name": "Motivation",
+      "questions": [
+        "Why are you interested in this SDE role?",
+        "What kind of problems energize you at work?"
+      ],
+      "cross_questions": [
+        "What would make you leave a team you otherwise like?",
+        "How do you stay current with technology?"
+      ]
+    },
+    {
+      "id": "conflict",
+      "name": "Conflict & Feedback",
+      "questions": [
+        "Describe a disagreement with a teammate and how you resolved it.",
+        "Tell me about constructive feedback you received and acted on."
+      ],
+      "cross_questions": [
+        "What if the other person still disagreed after discussion?",
+        "How do you give hard feedback to peers?"
+      ]
+    },
+    {
+      "id": "failure",
+      "name": "Failure & Learning",
+      "questions": [
+        "Tell me about a mistake you made in production.",
+        "Describe a time you missed a deadline — what happened?"
+      ],
+      "cross_questions": [
+        "What systemic change did you propose after the incident?",
+        "How do you balance speed vs quality under pressure?"
+      ]
+    }
+  ]
+}

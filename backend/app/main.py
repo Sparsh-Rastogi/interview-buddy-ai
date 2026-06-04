@@ -33,11 +33,12 @@ app.add_middleware(
 os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
 
 # Routes
-from app.routes import upload, start, answer, interview, evaluate, roadmap
+from app.routes import upload, start, answer, interview, evaluate, roadmap, sde_interview
 app.include_router(upload.router)
 app.include_router(start.router)
 app.include_router(answer.router)
 app.include_router(interview.router)
+app.include_router(sde_interview.router)
 app.include_router(evaluate.router)
 app.include_router(roadmap.router)
 

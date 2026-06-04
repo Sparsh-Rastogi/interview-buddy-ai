@@ -1,0 +1,49 @@
+{
+  "topic": "OOPS",
+  "subtopics": {
+    "Encapsulation": {
+      "questions": [
+        "What is encapsulation and why does it matter in large codebases?",
+        "How do access modifiers support encapsulation in Java or C++?",
+        "When would you break encapsulation deliberately?"
+      ],
+      "follow_ups": [
+        "Give a real bug that poor encapsulation caused.",
+        "How does encapsulation interact with testing and mocking?"
+      ]
+    },
+    "Inheritance vs Composition": {
+      "questions": [
+        "When do you prefer composition over inheritance?",
+        "Explain the Liskov Substitution Principle with an example.",
+        "What problems arise from deep inheritance hierarchies?"
+      ],
+      "follow_ups": [
+        "Refactor a flawed inheritance design into composition.",
+        "How does Java's default methods affect your choice?"
+      ]
+    },
+    "Polymorphism": {
+      "questions": [
+        "Explain compile-time vs runtime polymorphism.",
+        "How does polymorphism enable extensible APIs?",
+        "What is dynamic dispatch and when is it costly?"
+      ],
+      "follow_ups": [
+        "Describe a production issue caused by incorrect override signatures.",
+        "How do you avoid polymorphism abuse in hot paths?"
+      ]
+    },
+    "Design Patterns": {
+      "questions": [
+        "When would you use Strategy vs State pattern?",
+        "Explain Singleton pitfalls in concurrent systems.",
+        "How does Factory pattern reduce coupling?"
+      ],
+      "follow_ups": [
+        "Which pattern would you use for a plugin architecture?",
+        "Give an anti-pattern you have seen in legacy OOP code."
+      ]
+    }
+  }
+}

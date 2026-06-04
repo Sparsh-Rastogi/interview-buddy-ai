@@ -8,6 +8,16 @@ export type Message = {
 
 export type TopicStatus = 'not_asked' | 'in_progress' | 'done' | 'weak';
 
+export type CoreCsTopic = 'OS' | 'OOPS' | 'DBMS' | 'System Design';
+
+export type SdeWeightConfig = {
+  projects: number;
+  dsa: number;
+  coreCs: number;
+  subjectivity: number;
+  coreCsTopics: CoreCsTopic[];
+};
+
 export type CandidateProfile = {
   name?: string;
   resumeFile: File | null;
@@ -15,6 +25,9 @@ export type CandidateProfile = {
   difficulty: 'easy' | 'medium' | 'hard';
   skills: string[];
   duration: number;
+  interviewMode?: 'standard' | 'sde';
+  sdeWeights?: SdeWeightConfig;
+  numQuestions?: number;
 };
 
 export type SessionState = {

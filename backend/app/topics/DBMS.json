@@ -1,0 +1,49 @@
+{
+  "topic": "DBMS",
+  "subtopics": {
+    "Indexing": {
+      "questions": [
+        "B-tree vs hash index — when to use which?",
+        "How does a composite index affect query planning?",
+        "What is index selectivity and why does it matter?"
+      ],
+      "follow_ups": [
+        "A query regressed after adding an index — how do you investigate?",
+        "Covering indexes — explain with an example."
+      ]
+    },
+    "Transactions and ACID": {
+      "questions": [
+        "Explain isolation levels and typical anomalies.",
+        "What is two-phase commit and when is it used?",
+        "Optimistic vs pessimistic locking in databases."
+      ],
+      "follow_ups": [
+        "How would you handle a long-running transaction safely?",
+        "Compare MVCC implementations you have used."
+      ]
+    },
+    "Normalization": {
+      "questions": [
+        "Explain 1NF through 3NF with a schema example.",
+        "When is denormalization justified?",
+        "How do you model many-to-many relationships?"
+      ],
+      "follow_ups": [
+        "Refactor a denormalized table for analytics vs OLTP.",
+        "What anomalies does BCNF address beyond 3NF?"
+      ]
+    },
+    "Query Optimization": {
+      "questions": [
+        "How do you read an EXPLAIN plan?",
+        "Nested loop vs hash join vs merge join — tradeoffs.",
+        "What causes N+1 queries and how do you fix them?"
+      ],
+      "follow_ups": [
+        "A COUNT(*) is slow on a huge table — options?",
+        "Partitioning strategies you have applied."
+      ]
+    }
+  }
+}

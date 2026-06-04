@@ -1,0 +1,42 @@
+{
+  "topic": "System_Design",
+  "display_name": "System Design",
+  "subtopics": [
+    {
+      "id": "scalability",
+      "name": "Scalability",
+      "questions": [
+        "How would you scale a read-heavy API?",
+        "Explain horizontal vs vertical scaling with trade-offs."
+      ],
+      "cross_questions": [
+        "Where does caching break down and how do you invalidate?",
+        "Stateful vs stateless services — implications for scaling?"
+      ]
+    },
+    {
+      "id": "reliability",
+      "name": "Reliability",
+      "questions": [
+        "Design a rate limiter for a public API.",
+        "How do circuit breakers protect downstream services?"
+      ],
+      "cross_questions": [
+        "What metrics would you alert on for that rate limiter?",
+        "Idempotency keys — when are they required?"
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "Storage & Consistency",
+      "questions": [
+        "SQL vs NoSQL — how do you choose for a new product?",
+        "Explain CAP theorem in practical terms."
+      ],
+      "cross_questions": [
+        "Eventual consistency — give a user-visible example.",
+        "How would you design active-active multi-region storage?"
+      ]
+    }
+  ]
+}

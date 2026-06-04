@@ -1,0 +1,42 @@
+{
+  "topic": "DSA",
+  "display_name": "Data Structures & Algorithms",
+  "subtopics": [
+    {
+      "id": "arrays_strings",
+      "name": "Arrays & Strings",
+      "questions": [
+        "How would you detect a cycle in a linked list?",
+        "Explain two-pointer technique with an example problem."
+      ],
+      "cross_questions": [
+        "What is the time and space complexity of your approach?",
+        "How does the solution change if the list is doubly linked?"
+      ]
+    },
+    {
+      "id": "trees",
+      "name": "Trees & BST",
+      "questions": [
+        "Validate whether a binary tree is a BST.",
+        "Explain level-order traversal and when you use it."
+      ],
+      "cross_questions": [
+        "How do you handle unbalanced trees in interview settings?",
+        "Iterative vs recursive DFS — trade-offs?"
+      ]
+    },
+    {
+      "id": "graphs",
+      "name": "Graphs",
+      "questions": [
+        "Explain BFS vs DFS and when each is preferable.",
+        "How would you find the shortest path in an unweighted graph?"
+      ],
+      "cross_questions": [
+        "What if edges have weights — which algorithm do you pick?",
+        "How do you detect cycles in a directed graph?"
+      ]
+    }
+  ]
+}

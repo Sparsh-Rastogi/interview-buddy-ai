@@ -1,0 +1,49 @@
+{
+  "topic": "DSA",
+  "subtopics": {
+    "Arrays and Hashing": {
+      "questions": [
+        "How do you choose between array, hash map, and set for a lookup-heavy problem?",
+        "Explain two-sum variants and their time-space tradeoffs.",
+        "When does sorting beat hashing for frequency problems?"
+      ],
+      "follow_ups": [
+        "Optimize a solution from O(n^2) to O(n).",
+        "What collision handling strategies do you know?"
+      ]
+    },
+    "Trees and Graphs": {
+      "questions": [
+        "BFS vs DFS — when do you pick each?",
+        "How do you detect a cycle in a directed graph?",
+        "Explain lowest common ancestor approaches."
+      ],
+      "follow_ups": [
+        "Walk through Dijkstra vs Bellman-Ford tradeoffs.",
+        "How would you serialize a binary tree for storage?"
+      ]
+    },
+    "Dynamic Programming": {
+      "questions": [
+        "What makes a problem suitable for DP?",
+        "Explain memoization vs tabulation.",
+        "Solve a classic DP problem and state recurrence."
+      ],
+      "follow_ups": [
+        "Reduce space complexity in your DP solution.",
+        "How do you identify overlapping subproblems quickly?"
+      ]
+    },
+    "Complexity Analysis": {
+      "questions": [
+        "Prove or argue the complexity of your last solution.",
+        "Amortized analysis — give a real example.",
+        "How do hidden constants affect production choices?"
+      ],
+      "follow_ups": [
+        "When is O(n log n) unacceptable at scale?",
+        "Compare iterative vs recursive stack costs."
+      ]
+    }
+  }
+}

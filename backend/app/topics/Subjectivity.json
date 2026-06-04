@@ -1,0 +1,49 @@
+{
+  "topic": "Subjectivity",
+  "subtopics": {
+    "Motivation and Fit": {
+      "questions": [
+        "Why this role and company type now?",
+        "What kind of problems energize you for the next two years?",
+        "Where do you want more depth vs breadth?"
+      ],
+      "follow_ups": [
+        "What would make you leave a team in the first year?",
+        "How do you handle ambiguous ownership?"
+      ]
+    },
+    "Strengths and Gaps": {
+      "questions": [
+        "Strongest technical skill with a concrete example.",
+        "Biggest skill gap you are actively closing.",
+        "Feedback that changed how you work."
+      ],
+      "follow_ups": [
+        "A skill you are overconfident in — honest take.",
+        "How do you learn a new stack under deadline?"
+      ]
+    },
+    "Conflict and Failure": {
+      "questions": [
+        "Describe a meaningful failure and what you learned.",
+        "Disagreement with a peer that improved the outcome.",
+        "Time you had to push back on a bad requirement."
+      ],
+      "follow_ups": [
+        "What signal told you you were wrong?",
+        "How do you rebuild trust after a mistake?"
+      ]
+    },
+    "Work Style": {
+      "questions": [
+        "Ideal team size and structure for you.",
+        "How do you balance speed vs quality?",
+        "Remote vs in-office — what works for you?"
+      ],
+      "follow_ups": [
+        "How do you run effective design reviews?",
+        "When do you escalate vs solve locally?"
+      ]
+    }
+  }
+}

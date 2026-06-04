@@ -1,0 +1,49 @@
+{
+  "topic": "OS",
+  "subtopics": {
+    "Processes and Threads": {
+      "questions": [
+        "Difference between process and thread — memory, isolation, cost.",
+        "What is a context switch and what makes it expensive?",
+        "User-level vs kernel-level threads — tradeoffs?"
+      ],
+      "follow_ups": [
+        "How would you debug a thread starvation issue?",
+        "When is multi-process better than multi-thread?"
+      ]
+    },
+    "Scheduling": {
+      "questions": [
+        "Compare FCFS, SJF, round-robin, and priority scheduling.",
+        "What is priority inversion and how do you mitigate it?",
+        "How does CFS behave differently from classic schedulers?"
+      ],
+      "follow_ups": [
+        "Design scheduling for a latency-sensitive service.",
+        "What metrics would you watch under load?"
+      ]
+    },
+    "Memory Management": {
+      "questions": [
+        "Explain virtual memory and page tables.",
+        "What causes thrashing and how do you fix it?",
+        "Stack vs heap — lifecycle and failure modes."
+      ],
+      "follow_ups": [
+        "How does mmap differ from read/write for large files?",
+        "Describe a memory leak you diagnosed in production."
+      ]
+    },
+    "Synchronization": {
+      "questions": [
+        "Mutex vs semaphore vs condition variable — when each?",
+        "Explain deadlock conditions and prevention strategies.",
+        "What is theABA problem in lock-free structures?"
+      ],
+      "follow_ups": [
+        "Compare spin locks vs blocking locks.",
+        "How do you test concurrent code reliably?"
+      ]
+    }
+  }
+}

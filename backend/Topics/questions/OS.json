@@ -1,0 +1,42 @@
+{
+  "topic": "OS",
+  "display_name": "Operating Systems",
+  "subtopics": [
+    {
+      "id": "processes",
+      "name": "Processes & Threads",
+      "questions": [
+        "Difference between a process and a thread?",
+        "What causes a deadlock and how do you prevent it?"
+      ],
+      "cross_questions": [
+        "User-level vs kernel-level threads — trade-offs?",
+        "Name the four Coffman conditions for deadlock."
+      ]
+    },
+    {
+      "id": "memory",
+      "name": "Memory Management",
+      "questions": [
+        "Explain virtual memory and why it exists.",
+        "What is paging and how does a page fault get handled?"
+      ],
+      "cross_questions": [
+        "Thrashing — what is it and how do you mitigate it?",
+        "Difference between segmentation and paging?"
+      ]
+    },
+    {
+      "id": "scheduling",
+      "name": "CPU Scheduling",
+      "questions": [
+        "Compare round-robin and priority scheduling.",
+        "What is context switching and what cost does it have?"
+      ],
+      "cross_questions": [
+        "When is shortest-job-first optimal or problematic?",
+        "How does multilevel feedback queue scheduling work?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "topic": "OOPS",
+  "display_name": "Object-Oriented Programming",
+  "subtopics": [
+    {
+      "id": "encapsulation",
+      "name": "Encapsulation",
+      "questions": [
+        "What is encapsulation and why is it useful in large systems?",
+        "How do access modifiers support encapsulation in your language of choice?"
+      ],
+      "cross_questions": [
+        "How would you expose read-only state without breaking encapsulation?",
+        "When is it acceptable to break encapsulation with friend/internal access?"
+      ]
+    },
+    {
+      "id": "inheritance",
+      "name": "Inheritance & Polymorphism",
+      "questions": [
+        "Explain polymorphism with a real example from a project.",
+        "Composition vs inheritance — when do you prefer each?"
+      ],
+      "cross_questions": [
+        "What problems arise with deep inheritance hierarchies?",
+        "How does dynamic dispatch work at runtime?"
+      ]
+    },
+    {
+      "id": "design_patterns",
+      "name": "Design Patterns",
+      "questions": [
+        "Describe the Singleton pattern and its trade-offs.",
+        "When would you use the Strategy pattern in production code?"
+      ],
+      "cross_questions": [
+        "How do you test code that uses Singletons?",
+        "Give an example where Factory beats direct construction."
+      ]
+    }
+  ]
+}

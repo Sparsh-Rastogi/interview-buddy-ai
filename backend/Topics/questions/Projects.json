@@ -1,0 +1,42 @@
+{
+  "topic": "Projects",
+  "display_name": "Projects & Experience",
+  "subtopics": [
+    {
+      "id": "ownership",
+      "name": "Ownership & Impact",
+      "questions": [
+        "Walk me through a project you owned end-to-end.",
+        "What measurable impact did your last major feature have?"
+      ],
+      "cross_questions": [
+        "What would you do differently if you rebuilt it today?",
+        "How did you prioritize when requirements conflicted?"
+      ]
+    },
+    {
+      "id": "technical_decisions",
+      "name": "Technical Decisions",
+      "questions": [
+        "Describe a tough technical trade-off you made on a project.",
+        "How did you choose your stack for a recent build?"
+      ],
+      "cross_questions": [
+        "What alternatives did you reject and why?",
+        "How did you validate the decision after shipping?"
+      ]
+    },
+    {
+      "id": "collaboration",
+      "name": "Team & Delivery",
+      "questions": [
+        "Tell me about a time you unblocked the team.",
+        "How do you handle code review feedback you disagree with?"
+      ],
+      "cross_questions": [
+        "How did you communicate risk to stakeholders?",
+        "Example of mentoring or raising the bar for others?"
+      ]
+    }
+  ]
+}

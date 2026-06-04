@@ -1,0 +1,49 @@
+{
+  "topic": "Projects",
+  "subtopics": {
+    "Architecture Decisions": {
+      "questions": [
+        "Walk me through the architecture of a project you owned end-to-end.",
+        "What was the hardest technical tradeoff and what did you choose?",
+        "If you rebuilt it today, what would you change first?"
+      ],
+      "follow_ups": [
+        "How did you validate that architecture under load?",
+        "What would break first at 10x scale?"
+      ]
+    },
+    "Ownership and Impact": {
+      "questions": [
+        "Describe a feature you shipped that moved a metric.",
+        "How did you prioritize tech debt vs new features?",
+        "Tell me about a production incident you led."
+      ],
+      "follow_ups": [
+        "What would you do differently in the first 24 hours?",
+        "How did you communicate impact to non-engineers?"
+      ]
+    },
+    "Collaboration": {
+      "questions": [
+        "How did you handle conflicting opinions on design?",
+        "Example of mentoring or unblocking a teammate.",
+        "Cross-team dependency you managed successfully."
+      ],
+      "follow_ups": [
+        "A time you disagreed with a manager — outcome?",
+        "How do you document decisions for future maintainers?"
+      ]
+    },
+    "Tech Stack Choices": {
+      "questions": [
+        "Why did you pick your stack for a recent project?",
+        "What libraries or frameworks did you reject and why?",
+        "How did you manage dependencies and upgrades?"
+      ],
+      "follow_ups": [
+        "Cost of the wrong early abstraction in that project.",
+        "Testing strategy you used and gaps you found."
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "topic": "System Design",
+  "subtopics": {
+    "Scalability Basics": {
+      "questions": [
+        "Vertical vs horizontal scaling — limits of each.",
+        "What is stateless service design and why does it help?",
+        "How do load balancers differ (L4 vs L7)?"
+      ],
+      "follow_ups": [
+        "Scale a monolith API to 10x traffic — first three steps.",
+        "Where would you add caching in a read-heavy app?"
+      ]
+    },
+    "Caching": {
+      "questions": [
+        "Cache-aside vs write-through vs write-behind.",
+        "How do you handle cache invalidation at scale?",
+        "CDN vs application cache — responsibilities?"
+      ],
+      "follow_ups": [
+        "Design cache keys for a multi-tenant SaaS.",
+        "Thundering herd — prevention techniques."
+      ]
+    },
+    "Databases at Scale": {
+      "questions": [
+        "Sharding strategies and hot-key problems.",
+        "SQL vs NoSQL — decision framework you use.",
+        "Eventual consistency — acceptable use cases?"
+      ],
+      "follow_ups": [
+        "How do you migrate schema with zero downtime?",
+        "Read replicas — staleness handling in UX."
+      ]
+    },
+    "Messaging and Queues": {
+      "questions": [
+        "When Kafka vs RabbitMQ vs SQS?",
+        "At-least-once vs exactly-once delivery — tradeoffs.",
+        "How do you design idempotent consumers?"
+      ],
+      "follow_ups": [
+        "Backpressure in a pipeline you built.",
+        "Ordering guarantees when they matter."
+      ]
+    }
+  }
+}

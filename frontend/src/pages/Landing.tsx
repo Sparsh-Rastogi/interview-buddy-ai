@@ -29,9 +29,14 @@ const Landing = () => {
           <span className="text-lg font-semibold tracking-tight text-foreground">
             Prep<span className="text-primary">AI</span>
           </span>
-          <Link to="/onboarding">
-            <Button size="sm">Start Interview</Button>
-          </Link>
+          <div className="flex gap-2">
+            <Link to="/onboarding">
+              <Button size="sm" variant="outline">General</Button>
+            </Link>
+            <Link to="/sde-onboarding">
+              <Button size="sm">SDE Interview</Button>
+            </Link>
+          </div>
         </div>
       </nav>
 
@@ -56,11 +61,18 @@ const Landing = () => {
             <br />
             Get brutally honest feedback.
           </p>
-          <Link to="/onboarding">
-            <Button size="lg" className="mt-8 gap-2 text-base">
-              Start Interview <ArrowRight className="h-4 w-4" />
-            </Button>
-          </Link>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Link to="/sde-onboarding">
+              <Button size="lg" className="gap-2 text-base">
+                SDE Interview <ArrowRight className="h-4 w-4" />
+              </Button>
+            </Link>
+            <Link to="/onboarding">
+              <Button size="lg" variant="outline" className="gap-2 text-base">
+                General Interview
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
 

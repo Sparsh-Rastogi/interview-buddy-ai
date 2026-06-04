@@ -5,7 +5,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Landing from "./pages/Landing";
 import Onboarding from "./pages/Onboarding";
+import SdeOnboarding from "./pages/SdeOnboarding";
 import Interview from "./pages/Interview";
+import SdeInterview from "./pages/SdeInterview";
 import Results from "./pages/Results";
 import Roadmap from "./pages/Roadmap";
 import NotFound from "./pages/NotFound";
@@ -21,7 +23,9 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/onboarding" element={<Onboarding />} />
+          <Route path="/sde-onboarding" element={<SdeOnboarding />} />
           <Route path="/interview" element={<Interview />} />
+          <Route path="/sde-interview" element={<SdeInterview />} />
           <Route path="/results" element={<Results />} />
           <Route path="/roadmap" element={<Roadmap />} />
           <Route path="*" element={<NotFound />} />

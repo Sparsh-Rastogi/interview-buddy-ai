@@ -1,0 +1,42 @@
+{
+  "topic": "DBMS",
+  "display_name": "Database Management Systems",
+  "subtopics": [
+    {
+      "id": "indexing",
+      "name": "Indexing",
+      "questions": [
+        "How do B-tree indexes speed up queries?",
+        "When would a composite index help and how do you order columns?"
+      ],
+      "cross_questions": [
+        "What is index selectivity?",
+        "Covering index — explain with an example query."
+      ]
+    },
+    {
+      "id": "transactions",
+      "name": "Transactions & ACID",
+      "questions": [
+        "Explain ACID properties with examples.",
+        "What isolation levels do you know and what anomalies do they prevent?"
+      ],
+      "cross_questions": [
+        "Difference between optimistic and pessimistic locking?",
+        "What is a phantom read?"
+      ]
+    },
+    {
+      "id": "normalization",
+      "name": "Schema Design",
+      "questions": [
+        "Explain 3NF and when denormalization is justified.",
+        "One-to-many vs many-to-many — how do you model them?"
+      ],
+      "cross_questions": [
+        "How do foreign keys affect delete performance?",
+        "Star schema vs snowflake — when to use each?"
+      ]
+    }
+  ]
+}
