@@ -10,12 +10,23 @@ export type TopicStatus = 'not_asked' | 'in_progress' | 'done' | 'weak';
 
 export type CoreCsTopic = 'OS' | 'OOPS' | 'DBMS' | 'System Design';
 
+export type SdeTopicKey = 'Projects' | 'DSA' | 'OS' | 'OOPS' | 'DBMS' | 'System Design';
+
+export type StyleWeightKey = 'objective' | 'subjective' | 'elaborative';
+
+export type StyleWeights = {
+  objective: number;
+  subjective: number;
+  elaborative: number;
+};
+
 export type SdeWeightConfig = {
   projects: number;
   dsa: number;
   coreCs: number;
-  subjectivity: number;
   coreCsTopics: CoreCsTopic[];
+  defaultStyleWeights: StyleWeights;
+  topicStyleWeights: Partial<Record<SdeTopicKey, StyleWeights>>;
 };
 
 export type CandidateProfile = {

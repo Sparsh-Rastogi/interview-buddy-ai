@@ -1,5 +1,5 @@
 """
-SDE interview engine: weighted topic selection + JSON question banks.
+SDE interview engine: weighted topics + v2 JSON cues + probabilistic question styles.
 """
 
 from __future__ import annotations
@@ -20,12 +20,10 @@ from app.ai.Interviewer import (
 from app.ai.prompts import Difficulty, get_closing_system_addendum, get_sde_system_prompt
 from app.ai.topic_bank import (
     build_topic_weights,
-    pick_subtopic_and_question,
+    pick_interview_slot,
     pick_topic_key,
 )
 
-_END_SIGNAL = "that wraps up our session for today"
-# Questions on the same subtopic before rotating to a weighted new topic
 _SUBTOPIC_ROTATE_AFTER = 3
 
 
@@ -42,66 +40,54 @@ def _call_llm(system_prompt: str, conversation: list[dict]) -> str:
 
 
 def _assign_slot(state: dict, exclude_topic: str | None = None) -> dict[str, Any]:
-    weights = state["topic_weights"]
-    topic_key = pick_topic_key(weights, exclude=exclude_topic)
-    slot = pick_subtopic_and_question(topic_key)
+    topic_key = pick_topic_key(state["topic_weights"], exclude=exclude_topic)
+    slot = pick_interview_slot(
+        topic_key=topic_key,
+        difficulty=state["difficulty"],
+        resume_data=state.get("resume_data"),
+        default_style_weights=state.get("default_style_weights"),
+        per_topic_style_weights=state.get("topic_style_weights"),
+    )
     state["current_slot"] = slot
-    state["cross_index"] = 0
     state["subtopic_turns"] = 0
-    state.pop("deepen_same_subtopic", None)
+    state.pop("follow_up_mode", None)
     return slot
 
 
 def _advance_after_answer(state: dict, score: int) -> dict[str, Any]:
-    """Stay on subtopic for cross/deep follow-ups; rotate after N turns."""
-    slot = state.get("current_slot") or {}
     state["subtopic_turns"] = state.get("subtopic_turns", 0) + 1
 
     if state["subtopic_turns"] >= _SUBTOPIC_ROTATE_AFTER:
         return _assign_slot(state)
 
-    cross = slot.get("cross_questions") or []
-    idx = state.get("cross_index", 0)
-
-    if idx < len(cross):
-        state["cross_index"] = idx + 1
-        slot = {**slot, "seed_question": cross[idx]}
-        state["current_slot"] = slot
-        return slot
-
-    if score >= 7:
-        state["deepen_same_subtopic"] = True
-    state["current_slot"] = slot
-    return slot
-
-
-def _opening_message(candidate_name: str, slot: dict) -> str:
-    return (
-        f"Hi {candidate_name}, I'm Aria. We'll run an SDE mock interview today.\n\n"
-        f"Starting with **{slot['topic_display']}** — {slot['subtopic_name']}.\n\n"
-        f"{slot['seed_question']}"
-    )
+    state["follow_up_mode"] = "deepen" if score >= 7 else "probe"
+    return state["current_slot"]
 
 
 def _build_system_prompt(state: dict, closing: bool = False) -> str:
     slot = state.get("current_slot") or {}
-    cross = slot.get("cross_questions") or []
+    mode = state.get("follow_up_mode")
+
     follow = None
-    if state.get("deepen_same_subtopic"):
+    if mode == "deepen":
         follow = (
-            "Candidate answered well. Ask a harder, more specific follow-up "
-            "within this same subtopic (do not switch topics)."
+            "Candidate answered well. Ask a harder LLM-generated follow-up "
+            "on the SAME cue area — do not switch topic or style."
         )
-    elif cross:
-        idx = min(state.get("cross_index", 0), len(cross) - 1)
-        follow = cross[idx]
+    elif mode == "probe":
+        follow = (
+            "Answer was weak or incomplete. Cross-examine with an LLM-generated "
+            "follow-up on the SAME cue area."
+        )
 
     prompt = get_sde_system_prompt(
-        difficulty=state["difficulty"],
+        difficulty=slot.get("difficulty", state["difficulty"]),
         candidate_name=state["candidate_name"],
         topic=slot.get("topic_display", ""),
         subtopic=slot.get("subtopic_name", ""),
-        seed_question=slot.get("seed_question", ""),
+        question_style=slot.get("question_style", "objective"),
+        seed_cue=slot.get("seed_cue", ""),
+        usage_note=slot.get("usage_note", ""),
         follow_up_hint=follow,
         weights=state.get("weight_config"),
     )
@@ -112,17 +98,37 @@ def _build_system_prompt(state: dict, closing: bool = False) -> str:
     return prompt
 
 
+def _generate_question(state: dict, closing: bool = False) -> str:
+    system_prompt = _build_system_prompt(state, closing=closing)
+    conversation = state.get("conversation") or []
+
+    if not conversation:
+        bootstrap = (
+            "Open the interview. Greet briefly, name the topic area, "
+            "and ask ONE question based on the seed cue. Do not read the cue verbatim."
+        )
+        messages = [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": bootstrap},
+        ]
+        content = _groq_chat(messages, temperature=0.7, max_tokens=300)
+        return (content or "Tell me about your experience in this area.").strip()
+
+    return _call_llm(system_prompt, conversation)
+
+
 def start_session(
     candidate_name: str,
     difficulty: Difficulty = "medium",
-    projects_weight: int = 25,
-    dsa_weight: int = 25,
-    core_cs_weight: int = 25,
-    subjectivity_weight: int = 25,
+    projects_weight: int = 34,
+    dsa_weight: int = 33,
+    core_cs_weight: int = 33,
     core_cs_topics: list[str] | None = None,
     resume_data: dict | None = None,
-    max_questions: int = 20,
+    max_questions: int = 12,
     session_id: str | None = None,
+    default_style_weights: dict[str, int] | None = None,
+    topic_style_weights: dict[str, dict[str, int]] | None = None,
 ) -> dict[str, Any]:
 
     sid = session_id or str(uuid.uuid4())
@@ -130,11 +136,7 @@ def start_session(
         core_cs_topics = ["OS", "OOPS", "DBMS", "System Design"]
 
     topic_weights = build_topic_weights(
-        projects_weight,
-        dsa_weight,
-        core_cs_weight,
-        subjectivity_weight,
-        core_cs_topics,
+        projects_weight, dsa_weight, core_cs_weight, core_cs_topics
     )
 
     state: dict[str, Any] = {
@@ -147,12 +149,16 @@ def start_session(
             "projects": projects_weight,
             "dsa": dsa_weight,
             "core_cs": core_cs_weight,
-            "subjectivity": subjectivity_weight,
         },
+        "default_style_weights": default_style_weights or {
+            "objective": 50,
+            "subjective": 25,
+            "elaborative": 25,
+        },
+        "topic_style_weights": topic_style_weights or {},
         "core_cs_topics": core_cs_topics,
         "topic_weights": topic_weights,
         "current_slot": None,
-        "cross_index": 0,
         "subtopic_turns": 0,
         "conversation": [],
         "questions_asked": [],
@@ -165,7 +171,7 @@ def start_session(
     }
 
     slot = _assign_slot(state)
-    opening = _opening_message(candidate_name, slot)
+    opening = _generate_question(state)
 
     state["conversation"].append({"role": "model", "content": opening})
     state["questions_asked"].append(opening)
@@ -224,10 +230,9 @@ def get_next_question(
     slot = _advance_after_answer(state, score)
 
     closing = state["question_count"] >= state["max_questions"] - 2
-    system_prompt = _build_system_prompt(state, closing=closing)
-    reply = _call_llm(system_prompt, state["conversation"])
+    reply = _generate_question(state, closing=closing)
     clean_reply = re.sub(r"\[INTERNAL:.*?\]", "", reply).strip()
-    state.pop("deepen_same_subtopic", None)
+    state.pop("follow_up_mode", None)
 
     if _detect_end_signal(clean_reply):
         state["status"] = "ended"

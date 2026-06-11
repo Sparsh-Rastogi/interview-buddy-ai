@@ -11,16 +11,23 @@ router = APIRouter()
 CORE_CS_LITERAL = Literal["OS", "OOPS", "DBMS", "System Design"]
 
 
+class StyleWeights(BaseModel):
+    objective: int = Field(50, ge=0, le=100)
+    subjective: int = Field(25, ge=0, le=100)
+    elaborative: int = Field(25, ge=0, le=100)
+
+
 class SdeStartRequest(BaseModel):
     session_id: str
     difficulty: Literal["easy", "medium", "hard"] = "medium"
     duration: int = 30
-    num_questions: int = Field(12, ge=3, le=50)
-    projects_weight: int = Field(25, ge=0, le=100)
-    dsa_weight: int = Field(25, ge=0, le=100)
-    core_cs_weight: int = Field(25, ge=0, le=100)
-    subjectivity_weight: int = Field(25, ge=0, le=100)
+    num_questions: int = Field(12, ge=10, le=50)
+    projects_weight: int = Field(34, ge=0, le=100)
+    dsa_weight: int = Field(33, ge=0, le=100)
+    core_cs_weight: int = Field(33, ge=0, le=100)
     core_cs_topics: list[CORE_CS_LITERAL] = ["OS", "OOPS", "DBMS", "System Design"]
+    default_style_weights: StyleWeights = StyleWeights()
+    topic_style_weights: dict[str, StyleWeights] = Field(default_factory=dict)
 
 
 class SdeAnswerRequest(BaseModel):
@@ -28,15 +35,23 @@ class SdeAnswerRequest(BaseModel):
     answer: str
 
 
-def _normalize_weights(p: int, d: int, c: int, s: int) -> tuple[int, int, int, int]:
-    total = p + d + c + s
+def _normalize_topic_weights(p: int, d: int, c: int) -> tuple[int, int, int]:
+    total = p + d + c
     if total <= 0:
-        return 25, 25, 25, 25
+        return 34, 33, 33
     if total == 100:
-        return p, d, c, s
-    p, d, c, s = round(p * 100 / total), round(d * 100 / total), round(c * 100 / total), round(s * 100 / total)
-    drift = 100 - (p + d + c + s)
-    return p + drift, d, c, s
+        return p, d, c
+    p, d, c = round(p * 100 / total), round(d * 100 / total), round(c * 100 / total)
+    drift = 100 - (p + d + c)
+    return p + drift, d, c
+
+
+def _style_to_dict(sw: StyleWeights) -> dict[str, int]:
+    return {
+        "objective": sw.objective,
+        "subjective": sw.subjective,
+        "elaborative": sw.elaborative,
+    }
 
 
 @router.post("/api/sde-interview/start")
@@ -46,12 +61,13 @@ async def sde_start_interview(body: SdeStartRequest):
         raise HTTPException(status_code=404, detail="Session not found. Upload resume first.")
 
     parsed_resume = session.get("parsed_resume", {})
-    pw, dw, cw, sw = _normalize_weights(
+    pw, dw, cw = _normalize_topic_weights(
         body.projects_weight,
         body.dsa_weight,
         body.core_cs_weight,
-        body.subjectivity_weight,
     )
+
+    topic_styles = {k: _style_to_dict(v) for k, v in body.topic_style_weights.items()}
 
     try:
         result = start_session(
@@ -60,11 +76,12 @@ async def sde_start_interview(body: SdeStartRequest):
             projects_weight=pw,
             dsa_weight=dw,
             core_cs_weight=cw,
-            subjectivity_weight=sw,
             core_cs_topics=list(body.core_cs_topics),
             resume_data=parsed_resume,
             max_questions=body.num_questions,
             session_id=body.session_id,
+            default_style_weights=_style_to_dict(body.default_style_weights),
+            topic_style_weights=topic_styles,
         )
     except Exception as e:
         import traceback
@@ -80,8 +97,9 @@ async def sde_start_interview(body: SdeStartRequest):
         "projects": pw,
         "dsa": dw,
         "core_cs": cw,
-        "subjectivity": sw,
         "core_cs_topics": list(body.core_cs_topics),
+        "default_style_weights": _style_to_dict(body.default_style_weights),
+        "topic_style_weights": topic_styles,
     }
 
     update_session(body.session_id, session)

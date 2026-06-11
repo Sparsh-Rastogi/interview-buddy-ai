@@ -1,42 +1,47 @@
 {
-  "topic": "DSA",
-  "display_name": "Data Structures & Algorithms",
-  "subtopics": [
-    {
-      "id": "arrays_strings",
-      "name": "Arrays & Strings",
-      "questions": [
-        "How would you detect a cycle in a linked list?",
-        "Explain two-pointer technique with an example problem."
-      ],
-      "cross_questions": [
-        "What is the time and space complexity of your approach?",
-        "How does the solution change if the list is doubly linked?"
-      ]
-    },
-    {
-      "id": "trees",
-      "name": "Trees & BST",
-      "questions": [
-        "Validate whether a binary tree is a BST.",
-        "Explain level-order traversal and when you use it."
-      ],
-      "cross_questions": [
-        "How do you handle unbalanced trees in interview settings?",
-        "Iterative vs recursive DFS — trade-offs?"
-      ]
-    },
-    {
-      "id": "graphs",
-      "name": "Graphs",
-      "questions": [
-        "Explain BFS vs DFS and when each is preferable.",
-        "How would you find the shortest path in an unweighted graph?"
-      ],
-      "cross_questions": [
-        "What if edges have weights — which algorithm do you pick?",
-        "How do you detect cycles in a directed graph?"
-      ]
-    }
-  ]
+  "topic": "Data Structures and Algorithms (DSA)",
+  "usage_note": "These are topic cues and problem areas for an AI interviewer. Use them as context to frame questions dynamically — do not read them verbatim. Adapt follow-ups based on candidate responses.",
+  "objective": {
+    "easy": [
+      "Time and space complexity basics — Big O notation",
+      "Array vs Linked List — differences and use cases",
+      "Stack and Queue — definition, operations, real-world analogy",
+      "Binary Search — preconditions and complexity",
+      "Hashing basics — hash functions, collisions, chaining vs open addressing"
+    ],
+    "medium": [
+      "Tree traversals — inorder, preorder, postorder, level-order",
+      "Graph representations — adjacency matrix vs adjacency list",
+      "Heap properties — min-heap vs max-heap, heapify operation",
+      "Recursion vs iteration — trade-offs, stack overflow risk",
+      "Sorting algorithms comparison — merge sort, quick sort, heap sort"
+    ],
+    "hard": [
+      "Amortized analysis — dynamic arrays, union-find",
+      "Trie structure — insertion, search, prefix matching complexity"
+    ]
+  },
+  "subjective": {
+    "easy": [
+      "Choosing between array and linked list for a given problem",
+      "When to use recursion vs an explicit stack"
+    ],
+    "medium": [
+      "BFS vs DFS — when to prefer which, and why",
+      "Trade-offs when picking a sorting algorithm for a real-world dataset"
+    ],
+    "hard": [
+      "Detecting and handling cycles in directed vs undirected graphs",
+      "Designing a cache — LRU cache problem using appropriate data structures"
+    ]
+  },
+  "elaborative": {
+    "medium": [
+      "Dynamic programming — identifying overlapping subproblems, memoization vs tabulation, classic problems like knapsack or longest common subsequence"
+    ],
+    "hard": [
+      "Graph algorithms deep dive — Dijkstra vs Bellman-Ford vs Floyd-Warshall: when to use each, complexity, and limitations",
+      "Design a real-world system component using DSA — e.g., an autocomplete engine, a task scheduler, or a leaderboard — walk through data structure choices and trade-offs"
+    ]
+  }
 }

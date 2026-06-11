@@ -1,42 +1,49 @@
 {
-  "topic": "System_Design",
-  "display_name": "System Design",
-  "subtopics": [
-    {
-      "id": "scalability",
-      "name": "Scalability",
-      "questions": [
-        "How would you scale a read-heavy API?",
-        "Explain horizontal vs vertical scaling with trade-offs."
-      ],
-      "cross_questions": [
-        "Where does caching break down and how do you invalidate?",
-        "Stateful vs stateless services — implications for scaling?"
-      ]
-    },
-    {
-      "id": "reliability",
-      "name": "Reliability",
-      "questions": [
-        "Design a rate limiter for a public API.",
-        "How do circuit breakers protect downstream services?"
-      ],
-      "cross_questions": [
-        "What metrics would you alert on for that rate limiter?",
-        "Idempotency keys — when are they required?"
-      ]
-    },
-    {
-      "id": "storage",
-      "name": "Storage & Consistency",
-      "questions": [
-        "SQL vs NoSQL — how do you choose for a new product?",
-        "Explain CAP theorem in practical terms."
-      ],
-      "cross_questions": [
-        "Eventual consistency — give a user-visible example.",
-        "How would you design active-active multi-region storage?"
-      ]
-    }
-  ]
+  "topic": "System Design",
+  "usage_note": "Topic cues for system design interviews. Paraphrase dynamically; follow up based on answers only.",
+  "objective": {
+    "easy": [
+      "Horizontal vs vertical scaling",
+      "Stateful vs stateless services",
+      "What is a load balancer?",
+      "Caching — cache-aside pattern",
+      "REST vs gRPC — basic comparison"
+    ],
+    "medium": [
+      "Consistent hashing — purpose",
+      "Rate limiting algorithms — token bucket, leaky bucket",
+      "Message queue vs stream — when to use each",
+      "CDN — what problem does it solve?",
+      "Database replication — leader-follower basics"
+    ],
+    "hard": [
+      "Exactly-once delivery — why it is hard",
+      "Split brain in distributed systems",
+      "Eventual consistency — user-visible example"
+    ]
+  },
+  "subjective": {
+    "easy": [
+      "When would you add a cache to an API?",
+      "Monolith vs microservices — initial trade-off"
+    ],
+    "medium": [
+      "How do you choose between SQL and NoSQL for a new feature?",
+      "Design considerations for a public upload endpoint"
+    ],
+    "hard": [
+      "Scale a read-heavy homepage — components and bottlenecks",
+      "Design idempotent payment processing"
+    ]
+  },
+  "elaborative": {
+    "medium": [
+      "Design a URL shortener — API, storage, redirects, analytics, scaling",
+      "Design a rate-limited public API — enforcement points, storage, failure modes"
+    ],
+    "hard": [
+      "Design a real-time chat system — WebSockets, history, presence, multi-region",
+      "Design a video streaming platform — upload, transcoding, CDN, playback, cost trade-offs"
+    ]
+  }
 }

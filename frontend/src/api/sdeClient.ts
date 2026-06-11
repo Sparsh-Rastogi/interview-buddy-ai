@@ -1,5 +1,5 @@
 import axios, { AxiosInstance, AxiosResponse } from 'axios';
-import type { CandidateProfile, EvaluationResult, RoadmapWeek, TopicStatus } from '@/types';
+import type { CandidateProfile, EvaluationResult, RoadmapWeek } from '@/types';
 
 const api: AxiosInstance = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000',
@@ -13,10 +13,6 @@ api.interceptors.response.use(
     return Promise.reject(new Error(message));
   }
 );
-
-interface UploadResumeResponse {
-  session_id: string;
-}
 
 interface SdeStartResponse {
   session_id: string;
@@ -57,16 +53,9 @@ async function startSdeInterview(
     projects_weight: w.projects,
     dsa_weight: w.dsa,
     core_cs_weight: w.coreCs,
-    subjectivity_weight: w.subjectivity,
     core_cs_topics: w.coreCsTopics,
-  });
-  return res.data;
-}
-
-async function sendSdeAnswer(sessionId: string, answer: string): Promise<SdeAnswerResponse> {
-  const res: AxiosResponse<SdeAnswerResponse> = await api.post('/api/sde-interview/answer', {
-    session_id: sessionId,
-    answer,
+    default_style_weights: w.defaultStyleWeights,
+    topic_style_weights: w.topicStyleWeights,
   });
   return res.data;
 }
@@ -74,23 +63,14 @@ async function sendSdeAnswer(sessionId: string, answer: string): Promise<SdeAnsw
 export async function startSdeSession(
   profile: CandidateProfile
 ): Promise<{ sessionId: string; firstQuestion: string; topic: string; subtopic: string }> {
-  if (!profile.resumeFile) {
-    throw new Error('Resume required for SDE interview.');
-  }
-  if (!profile.sdeWeights) {
-    throw new Error('SDE weight configuration missing.');
-  }
+  if (!profile.resumeFile) throw new Error('Resume required for SDE interview.');
+  if (!profile.sdeWeights) throw new Error('SDE weight configuration missing.');
 
   const session_id = await uploadResume(profile.resumeFile);
-  const numQuestions = Math.min(50, Math.max(3, profile.numQuestions ?? 12));
+  const numQuestions = Math.min(50, Math.max(10, profile.numQuestions ?? 12));
   const { first_question, topic, subtopic } = await startSdeInterview(session_id, profile, numQuestions);
 
-  return {
-    sessionId: session_id,
-    firstQuestion: first_question,
-    topic,
-    subtopic,
-  };
+  return { sessionId: session_id, firstQuestion: first_question, topic, subtopic };
 }
 
 export async function sendSdeMessage(
@@ -102,7 +82,11 @@ export async function sendSdeMessage(
   topic: string | null;
   subtopic: string | null;
 }> {
-  const { next_question, is_done, topic, subtopic } = await sendSdeAnswer(sessionId, message);
+  const res: AxiosResponse<SdeAnswerResponse> = await api.post('/api/sde-interview/answer', {
+    session_id: sessionId,
+    answer: message,
+  });
+  const { next_question, is_done, topic, subtopic } = res.data;
   return {
     reply: next_question ?? 'That wraps up our session. Great work!',
     shouldEnd: is_done,
@@ -115,16 +99,9 @@ export async function endSdeSession(
   sessionId: string
 ): Promise<{ evaluation: EvaluationResult; roadmap: RoadmapWeek[] }> {
   await api.post('/api/interview/end', { session_id: sessionId });
-
   const [evalRes, roadRes] = await Promise.all([
     api.get<{ evaluation: EvaluationResult }>(`/api/evaluation/${sessionId}`),
     api.get<{ roadmap: RoadmapWeek[] }>(`/api/roadmap/${sessionId}`),
   ]);
-
-  return {
-    evaluation: evalRes.data.evaluation,
-    roadmap: roadRes.data.roadmap,
-  };
+  return { evaluation: evalRes.data.evaluation, roadmap: roadRes.data.roadmap };
 }
-
-export type { TopicStatus };

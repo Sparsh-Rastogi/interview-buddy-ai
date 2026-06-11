@@ -1,42 +1,46 @@
 {
-  "topic": "OOPS",
-  "display_name": "Object-Oriented Programming",
-  "subtopics": [
-    {
-      "id": "encapsulation",
-      "name": "Encapsulation",
-      "questions": [
-        "What is encapsulation and why is it useful in large systems?",
-        "How do access modifiers support encapsulation in your language of choice?"
-      ],
-      "cross_questions": [
-        "How would you expose read-only state without breaking encapsulation?",
-        "When is it acceptable to break encapsulation with friend/internal access?"
-      ]
-    },
-    {
-      "id": "inheritance",
-      "name": "Inheritance & Polymorphism",
-      "questions": [
-        "Explain polymorphism with a real example from a project.",
-        "Composition vs inheritance — when do you prefer each?"
-      ],
-      "cross_questions": [
-        "What problems arise with deep inheritance hierarchies?",
-        "How does dynamic dispatch work at runtime?"
-      ]
-    },
-    {
-      "id": "design_patterns",
-      "name": "Design Patterns",
-      "questions": [
-        "Describe the Singleton pattern and its trade-offs.",
-        "When would you use the Strategy pattern in production code?"
-      ],
-      "cross_questions": [
-        "How do you test code that uses Singletons?",
-        "Give an example where Factory beats direct construction."
-      ]
-    }
-  ]
+  "topic": "Object-Oriented Programming (OOPs)",
+  "objective": {
+    "easy": [
+      "What are the 4 pillars of OOP?",
+      "What is a class and how is it different from an object?",
+      "What is a constructor and what is its purpose?",
+      "What is the difference between method overloading and method overriding?",
+      "What does the 'this' keyword refer to in OOP?"
+    ],
+    "medium": [
+      "What is the difference between an abstract class and an interface?",
+      "What are the 5 SOLID principles?",
+      "What is the difference between shallow copy and deep copy?",
+      "What is the diamond problem in multiple inheritance and how is it resolved?",
+      "What is the difference between compile-time and runtime polymorphism?"
+    ],
+    "hard": [
+      "What is the Liskov Substitution Principle and can you give an example of its violation?",
+      "What is cohesion and coupling in OOP, and how do they affect design quality?"
+    ]
+  },
+  "subjective": {
+    "easy": [
+      "Explain encapsulation with a real-world example.",
+      "How does inheritance promote code reuse? Give an example."
+    ],
+    "medium": [
+      "Compare composition vs inheritance — when would you prefer one over the other?",
+      "How does abstraction differ from encapsulation? Explain with examples."
+    ],
+    "hard": [
+      "Describe a scenario where poor OOP design led to maintainability issues. How would you refactor it?",
+      "How would you design a parking lot system using OOP principles? Walk through your thought process."
+    ]
+  },
+  "elaborative": {
+    "medium": [
+      "Explain all 4 pillars of OOP in depth — Encapsulation, Abstraction, Inheritance, and Polymorphism — with code examples for each."
+    ],
+    "hard": [
+      "Walk through the SOLID principles one by one, providing a real-world code example and a counterexample (violation) for each.",
+      "Design a scalable e-commerce order management system from scratch using OOP. Identify the classes, relationships (inheritance vs composition), interfaces, and how you apply SOLID principles throughout."
+    ]
+  }
 }

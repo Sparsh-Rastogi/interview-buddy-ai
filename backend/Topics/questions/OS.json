@@ -1,42 +1,49 @@
 {
-  "topic": "OS",
-  "display_name": "Operating Systems",
-  "subtopics": [
-    {
-      "id": "processes",
-      "name": "Processes & Threads",
-      "questions": [
-        "Difference between a process and a thread?",
-        "What causes a deadlock and how do you prevent it?"
-      ],
-      "cross_questions": [
-        "User-level vs kernel-level threads — trade-offs?",
-        "Name the four Coffman conditions for deadlock."
-      ]
-    },
-    {
-      "id": "memory",
-      "name": "Memory Management",
-      "questions": [
-        "Explain virtual memory and why it exists.",
-        "What is paging and how does a page fault get handled?"
-      ],
-      "cross_questions": [
-        "Thrashing — what is it and how do you mitigate it?",
-        "Difference between segmentation and paging?"
-      ]
-    },
-    {
-      "id": "scheduling",
-      "name": "CPU Scheduling",
-      "questions": [
-        "Compare round-robin and priority scheduling.",
-        "What is context switching and what cost does it have?"
-      ],
-      "cross_questions": [
-        "When is shortest-job-first optimal or problematic?",
-        "How does multilevel feedback queue scheduling work?"
-      ]
-    }
-  ]
+  "topic": "Operating Systems",
+  "usage_note": "Topic cues for OS interviews. Paraphrase dynamically; follow up based on answers only.",
+  "objective": {
+    "easy": [
+      "Process vs thread — definitions and key differences",
+      "What is a system call and why is it needed?",
+      "User mode vs kernel mode",
+      "What is virtual memory?",
+      "Basic CPU scheduling goals — throughput, turnaround, waiting time"
+    ],
+    "medium": [
+      "Paging vs segmentation",
+      "Mutex vs semaphore — when to use each",
+      "Deadlock — four necessary conditions",
+      "Context switch — what happens and its cost",
+      "Page replacement algorithms — LRU, FIFO, optimal (conceptual)"
+    ],
+    "hard": [
+      "Thrashing — causes and mitigation",
+      "Reader-writer problem and synchronization approaches",
+      "Copy-on-write in fork — how it works"
+    ]
+  },
+  "subjective": {
+    "easy": [
+      "When would you prefer multithreading over multiprocessing?",
+      "Real-world analogy for a mutex"
+    ],
+    "medium": [
+      "How would you debug a production deadlock?",
+      "Trade-offs between preemptive and non-preemptive scheduling"
+    ],
+    "hard": [
+      "Design thread-safe logging for a high-throughput service",
+      "How does an OS handle a process that exhausts memory?"
+    ]
+  },
+  "elaborative": {
+    "medium": [
+      "Walk through how a program goes from executable to running process — loader, virtual address space, page tables",
+      "Explain process synchronization primitives in depth — mutex, semaphore, monitor — with a producer-consumer example"
+    ],
+    "hard": [
+      "Design a simple in-memory task scheduler — data structures, preemption, starvation avoidance",
+      "Deep dive on virtual memory — paging, TLB, page faults, and performance implications for an application you built"
+    ]
+  }
 }

@@ -225,45 +225,54 @@ def get_sde_system_prompt(
     candidate_name: str = "Candidate",
     topic: str = "DSA",
     subtopic: str = "",
-    seed_question: str = "",
+    question_style: str = "objective",
+    seed_cue: str = "",
+    usage_note: str = "",
     follow_up_hint: str | None = None,
     weights: dict | None = None,
 ) -> str:
     weight_block = ""
     if weights:
         weight_block = f"""
-TOPIC WEIGHTS (honor these when choosing depth and time):
+TOPIC WEIGHTS (coverage over the session):
 - Projects: {weights.get('projects', 0)}%
 - DSA: {weights.get('dsa', 0)}%
 - Core CS: {weights.get('core_cs', 0)}%
-- Subjectivity: {weights.get('subjectivity', 0)}%
 """
 
     follow_block = ""
     if follow_up_hint:
-        follow_block = f"\nSuggested follow-up if answer is weak: {follow_up_hint}"
+        follow_block = f"\nFOLLOW-UP INSTRUCTION: {follow_up_hint}"
+
+    style_guide = {
+        "objective": "Factual, single-answer framing.",
+        "subjective": "Open-ended — reasoning and real-world thinking.",
+        "elaborative": "Deep-dive — design, explain, or walk through at length.",
+    }
 
     return f"""
 {_PERSONA}
 
 SDE INTERVIEW MODE
 Candidate: {candidate_name}
-Difficulty: {difficulty} — {_DIFFICULTY_DESCRIPTORS.get(difficulty, '')}
+Difficulty tier: {difficulty} — {_DIFFICULTY_DESCRIPTORS.get(difficulty, '')}
+Question style: {question_style} — {style_guide.get(question_style, '')}
 Current topic: {topic}
-Current subtopic: {subtopic}
+Cue area: {subtopic}
 {weight_block}
 
-QUESTION BANK (use as anchor — do not read the list aloud):
-Seed question: {seed_question}
+{usage_note}
+
+SEED CUE (context only — paraphrase, never read verbatim):
+{seed_cue}
 {follow_block}
 
 RULES:
-1. Ask EXACTLY one question per turn; start from the seed question or a tight paraphrase.
-2. Cross-examine weak answers using follow-ups from the subtopic theme.
-3. Do not reveal ideal answers.
-4. Max 120 words; no markdown.
-5. After strong answers, cross-examine on the SAME subtopic (harder follow-ups).
-6. Only change topic/subtopic when the system rotates you to a new seed question.
+1. Ask EXACTLY one question per turn.
+2. All follow-ups are LLM-generated from the candidate's last answer.
+3. Stay on the same cue area until the system rotates topic.
+4. Do not reveal ideal answers.
+5. Max 120 words; no markdown.
 """
 
 

@@ -1,10 +1,9 @@
 import type { SdeWeightConfig } from '@/types';
 
-export type WeightKey = 'projects' | 'dsa' | 'coreCs' | 'subjectivity';
+export type WeightKey = 'projects' | 'dsa' | 'coreCs';
 
-const KEYS: WeightKey[] = ['projects', 'dsa', 'coreCs', 'subjectivity'];
+const KEYS: WeightKey[] = ['projects', 'dsa', 'coreCs'];
 
-/** Adjust one slider and redistribute the other three so the total stays 100%. */
 export function normalizeWeightChange(
   weights: SdeWeightConfig,
   changed: WeightKey,
@@ -28,8 +27,7 @@ export function normalizeWeightChange(
     const each = Math.floor(remainder / others.length);
     let allocated = 0;
     others.forEach((k, i) => {
-      const v =
-        i === others.length - 1 ? remainder - allocated : each;
+      const v = i === others.length - 1 ? remainder - allocated : each;
       next[k] = v;
       allocated += v;
     });

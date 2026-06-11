@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CheckCircle, ChevronDown, ChevronUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -7,9 +7,11 @@ import { Input } from '@/components/ui/input';
 import ResumeUploader from '@/components/onboarding/ResumeUploader';
 import DifficultySlider from '@/components/onboarding/DifficultySlider';
 import WeightSlider from '@/components/sde/WeightSlider';
+import StyleWeightGroup from '@/components/sde/StyleWeightGroup';
 import { useInterviewStore } from '@/store/interviewStore';
-import type { CoreCsTopic, SdeWeightConfig } from '@/types';
+import type { CoreCsTopic, SdeTopicKey, SdeWeightConfig } from '@/types';
 import { normalizeWeightChange, weightTotal, type WeightKey } from '@/utils/normalizeWeights';
+import { DEFAULT_STYLE_WEIGHTS } from '@/utils/normalizeStyleWeights';
 
 const durations = [15, 30, 45];
 const coreOptions: { id: CoreCsTopic; label: string }[] = [
@@ -20,12 +22,23 @@ const coreOptions: { id: CoreCsTopic; label: string }[] = [
 ];
 
 const defaultWeights: SdeWeightConfig = {
-  projects: 25,
-  dsa: 25,
-  coreCs: 25,
-  subjectivity: 25,
+  projects: 34,
+  dsa: 33,
+  coreCs: 33,
   coreCsTopics: ['OS', 'OOPS', 'DBMS', 'System Design'],
+  defaultStyleWeights: { ...DEFAULT_STYLE_WEIGHTS },
+  topicStyleWeights: {},
 };
+
+function activeTopics(weights: SdeWeightConfig): SdeTopicKey[] {
+  const topics: SdeTopicKey[] = [];
+  if (weights.projects > 0) topics.push('Projects');
+  if (weights.dsa > 0) topics.push('DSA');
+  weights.coreCsTopics.forEach((t) => {
+    if (weights.coreCs > 0) topics.push(t);
+  });
+  return topics;
+}
 
 const SdeOnboarding = () => {
   const navigate = useNavigate();
@@ -38,7 +51,10 @@ const SdeOnboarding = () => {
   const [numQuestions, setNumQuestions] = useState(12);
   const [weights, setWeights] = useState<SdeWeightConfig>(defaultWeights);
   const [coreOpen, setCoreOpen] = useState(true);
+  const [advancedOpen, setAdvancedOpen] = useState(false);
   const [resumeError, setResumeError] = useState(false);
+
+  const topics = useMemo(() => activeTopics(weights), [weights]);
 
   const setWeight = (key: WeightKey, v: number) => {
     setWeights((w) => normalizeWeightChange(w, key, v));
@@ -54,7 +70,22 @@ const SdeOnboarding = () => {
     });
   };
 
-  const clampQuestions = (n: number) => Math.min(50, Math.max(3, Math.round(n) || 3));
+  const setTopicStyle = (topic: SdeTopicKey, styleWeights: SdeWeightConfig['defaultStyleWeights']) => {
+    setWeights((w) => ({
+      ...w,
+      topicStyleWeights: { ...w.topicStyleWeights, [topic]: styleWeights },
+    }));
+  };
+
+  const clearTopicStyle = (topic: SdeTopicKey) => {
+    setWeights((w) => {
+      const next = { ...w.topicStyleWeights };
+      delete next[topic];
+      return { ...w, topicStyleWeights: next };
+    });
+  };
+
+  const clampQuestions = (n: number) => Math.min(50, Math.max(10, Math.round(n) || 10));
 
   const handleStart = () => {
     setCandidateProfile({
@@ -71,7 +102,7 @@ const SdeOnboarding = () => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-6 gradient-subtle">
+    <div className="flex min-h-screen items-center justify-center bg-background px-6 py-10 gradient-subtle">
       <div className="w-full max-w-lg">
         <div className="mb-4 flex items-center justify-between">
           <Link to="/" className="text-xs text-muted-foreground hover:text-foreground">
@@ -90,9 +121,7 @@ const SdeOnboarding = () => {
               >
                 {step > s ? <CheckCircle className="h-4 w-4" /> : s}
               </div>
-              {s < 3 && (
-                <div className={`h-px w-8 ${step > s ? 'bg-primary' : 'bg-border'}`} />
-              )}
+              {s < 3 && <div className={`h-px w-8 ${step > s ? 'bg-primary' : 'bg-border'}`} />}
             </div>
           ))}
           <span className="ml-3 text-xs text-muted-foreground">Step {step} of 3</span>
@@ -103,7 +132,7 @@ const SdeOnboarding = () => {
             <div>
               <h2 className="text-lg font-semibold text-foreground">Resume</h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                Used for project-depth questions when Projects weight is high.
+                Required for Projects questions (no JSON bank — questions come from your resume).
               </p>
               <div className="mt-6">
                 <ResumeUploader
@@ -124,25 +153,24 @@ const SdeOnboarding = () => {
             <div>
               <h2 className="text-lg font-semibold text-foreground">Topic weightage</h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                Sliders always total 100%. Higher % = more questions from that area.
+                Topic sliders total 100%. Question style defaults: Objective 50%, Subjective 25%, Elaborative 25%.
               </p>
 
               <div className="mt-6 space-y-5">
                 <WeightSlider
                   label="Projects"
-                  description="Experience, ownership, trade-offs"
+                  description="From resume — experience & ownership"
                   value={weights.projects}
                   onChange={(v) => setWeight('projects', v)}
                 />
                 <WeightSlider
                   label="DSA"
-                  description="Data structures & algorithms"
                   value={weights.dsa}
                   onChange={(v) => setWeight('dsa', v)}
                 />
                 <WeightSlider
                   label="Core CS"
-                  description="Split across selected areas below"
+                  description="Split across selected areas"
                   value={weights.coreCs}
                   onChange={(v) => setWeight('coreCs', v)}
                 />
@@ -175,33 +203,29 @@ const SdeOnboarding = () => {
                     <p className="mt-2 text-xs text-destructive">Select at least one Core CS topic.</p>
                   )}
                 </div>
-                <WeightSlider
-                  label="Subjectivity"
-                  description="Behavioral & motivation"
-                  value={weights.subjectivity}
-                  onChange={(v) => setWeight('subjectivity', v)}
-                />
-                <p className="text-xs font-medium text-foreground">
-                  Total: {weightTotal(weights)}%
-                </p>
+                <p className="text-xs font-medium text-foreground">Topic total: {weightTotal(weights)}%</p>
+
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-foreground">
-                    Number of questions
-                  </label>
+                  <label className="mb-2 block text-sm font-medium text-foreground">Number of questions</label>
                   <Input
                     type="number"
-                    min={3}
+                    min={10}
                     max={50}
                     value={numQuestions}
                     onChange={(e) => setNumQuestions(clampQuestions(Number(e.target.value)))}
                     className="max-w-[120px]"
                   />
-                  <p className="mt-1 text-xs text-muted-foreground">Between 3 and 50</p>
+                  <p className="mt-1 text-xs text-muted-foreground">Between 10 and 50</p>
                 </div>
+
                 <div>
                   <label className="mb-2 block text-sm font-medium text-foreground">Difficulty</label>
                   <DifficultySlider value={difficulty} onChange={setDifficulty} />
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Maps to easy / medium / hard cues inside each question style.
+                  </p>
                 </div>
+
                 <div>
                   <label className="mb-2 block text-sm font-medium text-foreground">Duration</label>
                   <div className="flex gap-2">
@@ -220,6 +244,52 @@ const SdeOnboarding = () => {
                       </button>
                     ))}
                   </div>
+                </div>
+
+                <div className="rounded-md border border-border">
+                  <button
+                    type="button"
+                    className="flex w-full items-center justify-between p-3 text-sm font-medium text-foreground"
+                    onClick={() => setAdvancedOpen(!advancedOpen)}
+                  >
+                    Advanced — question style probability
+                    {advancedOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                  </button>
+                  {advancedOpen && (
+                    <div className="space-y-4 border-t border-border p-3">
+                      <StyleWeightGroup
+                        label="Default (all topics)"
+                        weights={weights.defaultStyleWeights}
+                        onChange={(sw) => setWeights((w) => ({ ...w, defaultStyleWeights: sw }))}
+                      />
+                      {topics.map((topic) => {
+                        const override = weights.topicStyleWeights[topic];
+                        const usingDefault = !override;
+                        return (
+                          <div key={topic} className="space-y-2">
+                            <div className="flex items-center justify-between">
+                              <span className="text-xs text-muted-foreground">{topic}</span>
+                              {!usingDefault && (
+                                <button
+                                  type="button"
+                                  className="text-xs text-primary hover:underline"
+                                  onClick={() => clearTopicStyle(topic)}
+                                >
+                                  Reset to default
+                                </button>
+                              )}
+                            </div>
+                            <StyleWeightGroup
+                              label={topic}
+                              compact
+                              weights={override ?? weights.defaultStyleWeights}
+                              onChange={(sw) => setTopicStyle(topic, sw)}
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -244,8 +314,12 @@ const SdeOnboarding = () => {
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Subjectivity</span>
-                  <span>{weights.subjectivity}%</span>
+                  <span className="text-muted-foreground">Style default</span>
+                  <span>
+                    Obj {weights.defaultStyleWeights.objective}% · Sub{' '}
+                    {weights.defaultStyleWeights.subjective}% · Elab{' '}
+                    {weights.defaultStyleWeights.elaborative}%
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Questions</span>
