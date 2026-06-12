@@ -1,47 +1,60 @@
 {
   "topic": "Data Structures and Algorithms (DSA)",
+  "reference": "Striver SDE Sheet / A2Z DSA Sheet",
   "usage_note": "These are topic cues and problem areas for an AI interviewer. Use them as context to frame questions dynamically — do not read them verbatim. Adapt follow-ups based on candidate responses.",
+
   "objective": {
     "easy": [
-      "Time and space complexity basics — Big O notation",
-      "Array vs Linked List — differences and use cases",
-      "Stack and Queue — definition, operations, real-world analogy",
-      "Binary Search — preconditions and complexity",
-      "Hashing basics — hash functions, collisions, chaining vs open addressing"
+      "Time and space complexity — Big O notation, best/worst/average case",
+      "Arrays — traversal, prefix sum, kadane's algorithm",
+      "Linked List basics — insertion, deletion, reversal",
+      "Stack and Queue — operations, LIFO vs FIFO, use cases",
+      "Binary Search — preconditions, template, complexity"
     ],
     "medium": [
-      "Tree traversals — inorder, preorder, postorder, level-order",
-      "Graph representations — adjacency matrix vs adjacency list",
-      "Heap properties — min-heap vs max-heap, heapify operation",
-      "Recursion vs iteration — trade-offs, stack overflow risk",
-      "Sorting algorithms comparison — merge sort, quick sort, heap sort"
+      "Hashing — hash maps, collision handling, frequency counting patterns",
+      "Sorting algorithms — merge sort, quick sort, heap sort (comparisons and complexity)",
+      "Binary Tree traversals — inorder, preorder, postorder, level-order (BFS)",
+      "Binary Search Tree — insertion, search, deletion, balanced vs unbalanced",
+      "Graph representations — adjacency matrix vs list, BFS vs DFS",
+      "Heap — min-heap vs max-heap, heapify, priority queue use cases",
+      "Recursion and Backtracking — N-Queens, Sudoku solver, subsets/permutations"
     ],
     "hard": [
-      "Amortized analysis — dynamic arrays, union-find",
-      "Trie structure — insertion, search, prefix matching complexity"
+      "Trie — insert, search, prefix matching, word dictionary problems",
+      "Segment Tree — range query, point update, lazy propagation concept",
+      "Disjoint Set Union (DSU) / Union-Find — path compression, union by rank"
     ]
   },
+
   "subjective": {
     "easy": [
-      "Choosing between array and linked list for a given problem",
-      "When to use recursion vs an explicit stack"
+      "Choosing between array and linked list for a given problem — trade-offs",
+      "When and why to use recursion vs an iterative approach with an explicit stack"
     ],
     "medium": [
-      "BFS vs DFS — when to prefer which, and why",
-      "Trade-offs when picking a sorting algorithm for a real-world dataset"
+      "BFS vs DFS — when to prefer which, and why (shortest path, cycle detection, topological sort)",
+      "Two-pointer vs sliding window — identifying which pattern fits a problem",
+      "Trade-offs when picking a sorting algorithm for a real-world dataset (stability, in-place, data size)"
     ],
     "hard": [
-      "Detecting and handling cycles in directed vs undirected graphs",
-      "Designing a cache — LRU cache problem using appropriate data structures"
+      "Detecting and handling cycles — directed vs undirected graphs (DFS coloring, Floyd's algorithm)",
+      "Greedy vs Dynamic Programming — how to decide which approach applies (optimal substructure, greedy choice property)"
     ]
   },
+
   "elaborative": {
     "medium": [
-      "Dynamic programming — identifying overlapping subproblems, memoization vs tabulation, classic problems like knapsack or longest common subsequence"
+      "Count Inversions in an array — code or walk through the merge-sort based approach, explain why a brute force O(n²) won't scale",
+      "Segment Tree — explain the pseudocode for build, range-query, and point-update; discuss when to use lazy propagation",
+      "Lowest Common Ancestor (LCA) — explain the naive DFS approach, then the binary lifting / sparse table pseudocode for O(log n) LCA",
+      "Dynamic Programming patterns — 0/1 Knapsack, Longest Common Subsequence, Longest Increasing Subsequence — memoization vs tabulation, state definition",
+      "Sliding Window — fixed and variable window patterns; code a problem like 'longest substring without repeating characters'"
     ],
     "hard": [
-      "Graph algorithms deep dive — Dijkstra vs Bellman-Ford vs Floyd-Warshall: when to use each, complexity, and limitations",
-      "Design a real-world system component using DSA — e.g., an autocomplete engine, a task scheduler, or a leaderboard — walk through data structure choices and trade-offs"
+      "Graph algorithms deep-dive — Dijkstra vs Bellman-Ford vs Floyd-Warshall: when to use each, complexity, negative weight handling",
+      "Striver hard problems set — Median of two sorted arrays, Trapping Rain Water, N-Queens, Alien Dictionary (topological sort on characters), Word Ladder (BFS on word graph); candidate walks through approach and complexity for any chosen problem",
+      "Design a real-world system component using DSA — e.g., autocomplete engine (Trie), LRU cache (HashMap + Doubly Linked List), task scheduler (Heap), leaderboard (Balanced BST / Segment Tree); walk through data structure choices and trade-offs"
     ]
   }
 }
