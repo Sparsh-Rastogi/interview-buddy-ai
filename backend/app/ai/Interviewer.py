@@ -6,6 +6,7 @@ Groq-based adaptive interview engine (production-ready)
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import time
@@ -14,9 +15,6 @@ from typing import Any
 
 from dotenv import load_dotenv
 from groq import Groq
-
-from sentence_transformers import SentenceTransformer
-import numpy as np
 
 from app.ai.prompts import (
     Difficulty,
@@ -48,8 +46,8 @@ _CLIENT = Groq(api_key=API_KEY)
 _MODEL_PRIMARY = "openai/gpt-oss-120b"
 _MODEL_FALLBACK = "openai/gpt-oss-120b"
 
-# Embedding + cache
-_EMBED_MODEL = SentenceTransformer("all-MiniLM-L6-v2")
+# Embedding model (Groq cloud — no local PyTorch needed)
+_EMBED_MODEL_NAME = "nomic-ai/nomic-embed-text-v1.5"
 _EXPECTED_CACHE = {}
 
 _DEFAULT_DOMAINS: list[Domain] = ["DSA", "OOP", "OS", "DBMS", "CN", "Behavioral"]
@@ -102,8 +100,14 @@ def _build_system_prompt(state: dict, closing: bool = False) -> str:
 # SEMANTIC SCORING HELPERS
 # ──────────────────────────────────────────────────────────────────────────────
 
-def _cosine_similarity(a, b):
-    return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
+def _cosine_similarity(a: list[float], b: list[float]) -> float:
+    """Pure-Python cosine similarity — no numpy required."""
+    dot = sum(x * y for x, y in zip(a, b))
+    norm_a = math.sqrt(sum(x * x for x in a))
+    norm_b = math.sqrt(sum(x * x for x in b))
+    if norm_a == 0.0 or norm_b == 0.0:
+        return 0.0
+    return dot / (norm_a * norm_b)
 
 
 def _generate_expected_answer(question: str, difficulty: str, domain: str) -> str:
@@ -171,8 +175,16 @@ def _score_answer_heuristic(
 
     expected = _get_expected_answer_cached(question, difficulty, domain)
 
-    emb_user = _EMBED_MODEL.encode(answer)
-    emb_expected = _EMBED_MODEL.encode(expected)
+    try:
+        emb_user = _CLIENT.embeddings.create(
+            model=_EMBED_MODEL_NAME, input=answer
+        ).data[0].embedding
+        emb_expected = _CLIENT.embeddings.create(
+            model=_EMBED_MODEL_NAME, input=expected
+        ).data[0].embedding
+    except Exception:
+        # If embedding call fails, fall back to LLM rubric score only
+        return min(10, max(0, _llm_rubric_score(question, answer)))
 
     sim = _cosine_similarity(emb_user, emb_expected)
 
